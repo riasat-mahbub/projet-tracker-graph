@@ -1,0 +1,106 @@
+{
+  "ADR-001": {
+    "type": "adr",
+    "status": "DONE",
+    "priority": "High",
+    "relations": {},
+    "affects": {},
+    "referenced_by": []
+  },
+  "ADR-002": {
+    "type": "adr",
+    "status": "DONE",
+    "priority": "High",
+    "relations": {},
+    "affects": {},
+    "referenced_by": []
+  },
+  "ADR-003": {
+    "type": "adr",
+    "status": "DONE",
+    "priority": "Medium",
+    "relations": {},
+    "affects": {},
+    "referenced_by": []
+  },
+  "ADR-004": {
+    "type": "adr",
+    "status": "DONE",
+    "priority": "Medium",
+    "relations": {},
+    "affects": {},
+    "referenced_by": []
+  },
+  "ADR-005": {
+    "type": "adr",
+    "status": "DONE",
+    "priority": "High",
+    "relations": {},
+    "affects": {},
+    "referenced_by": []
+  },
+  "FEAT-001": {
+    "type": "feature",
+    "status": "DONE",
+    "priority": "High",
+    "relations": {},
+    "affects": {},
+    "referenced_by": []
+  },
+  "FEAT-002": {
+    "type": "feature",
+    "status": "DONE",
+    "priority": "High",
+    "relations": {},
+    "affects": {},
+    "referenced_by": []
+  },
+  "FEAT-003": {
+    "type": "feature",
+    "status": "DONE",
+    "priority": "Medium",
+    "relations": {},
+    "affects": {},
+    "referenced_by": []
+  },
+  "FEAT-004": {
+    "type": "feature",
+    "status": "DONE",
+    "priority": "Medium",
+    "relations": {},
+    "affects": {},
+    "referenced_by": []
+  },
+  "FEAT-005": {
+    "type": "feature",
+    "status": "DONE",
+    "priority": "Medium",
+    "relations": {},
+    "affects": {},
+    "referenced_by": []
+  },
+  "FEAT-006": {
+    "type": "feature",
+    "status": "DONE",
+    "priority": "Low",
+    "relations": {},
+    "affects": {},
+    "referenced_by": []
+  },
+  "FEAT-007": {
+    "type": "feature",
+    "status": "DONE",
+    "priority": "High",
+    "relations": {},
+    "affects": {},
+    "referenced_by": []
+  },
+  "BUG-001": {
+    "type": "bug",
+    "status": "DONE",
+    "priority": "High",
+    "relations": {},
+    "affects": {},
+    "referenced_by": []
+  }
+}

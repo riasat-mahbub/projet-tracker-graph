@@ -9,7 +9,7 @@ dependencies = ["pyyaml"]
 tracker = "tracker.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["tracker", "tracker.*"]
+where = ["src"]
 
 [build-system]
 requires = ["setuptools"]
