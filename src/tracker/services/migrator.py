@@ -126,8 +126,8 @@ class TrackerMigrator:
 
     def _write_migrated(self, old_path: Path, new_path: Path, meta: dict, body: str) -> None:
         new_path.parent.mkdir(parents=True, exist_ok=True)
-        computed = meta.pop("COMPUTED", None)
-        new_path.write_text(format_entry(meta, computed, body), encoding="utf-8")
+        meta.pop("COMPUTED", None)
+        new_path.write_text(format_entry(meta, body), encoding="utf-8")
 
     def _regenerate_indexes(self) -> None:
         from tracker.services.graph_builder import GraphBuilder

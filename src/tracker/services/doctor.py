@@ -23,7 +23,7 @@ class Doctor:
         graph = GraphBuilder(entries).build()
         graph.build()
         DashboardBuilder(self.tracker_dir, entries, graph).rebuild_all()
-        self.fixes.append("rebuild: regenerated indexes, graph.json, and COMPUTED backlinks")
+        self.fixes.append("rebuild: regenerated indexes and graph.json")
 
         for entry in entries:
             meta = entry["metadata"]
@@ -32,7 +32,7 @@ class Doctor:
                 continue
             body = entry["body"].strip()
             if not body:
-                write_entry(entry["path"], meta, None, "# " + (meta.get("NAME", entry["path"].stem)) + "\n\n")
+                write_entry(entry["path"], meta, "# " + (meta.get("NAME", entry["path"].stem)) + "\n\n")
                 self.fixes.append(f"{eid}: added empty body placeholder")
 
         return {

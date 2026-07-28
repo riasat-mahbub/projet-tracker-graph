@@ -49,6 +49,10 @@ def main(argv: list[str] | None = None) -> None:
     p_search.add_argument("query")
     p_search.set_defaults(func=lambda a: _import_and_run("search", a))
 
+    p_affects = sub.add_parser("affects", help="Find entries that affect a file path")
+    p_affects.add_argument("path", help="File path to look up (exact match)")
+    p_affects.set_defaults(func=lambda a: _import_and_run("affects", a))
+
     p_stats = sub.add_parser("stats", help="Aggregated entry counts")
     p_stats.set_defaults(func=lambda a: _import_and_run("stats", a))
 

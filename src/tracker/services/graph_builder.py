@@ -8,7 +8,7 @@ class GraphBuilder:
     def __init__(self, entries: list[dict[str, Any]]):
         self.entries = entries
         self.nodes: dict[str, dict] = {}
-        self.inverse_edges: dict[str, dict[str, list[str]]] = {}
+        self.files_index: dict[str, list[str]] = {}
 
     def build(self) -> "GraphBuilder":
         for entry in self.entries:
@@ -16,43 +16,40 @@ class GraphBuilder:
             eid = str(meta.get("ID", ""))
             if not eid:
                 continue
-
-            node = {
+            self.nodes[eid] = {
+                "name": meta.get("NAME") or meta.get("SUMMARY", ""),
                 "type": meta.get("TYPE", ""),
                 "status": meta.get("STATUS", ""),
                 "priority": meta.get("PRIORITY", ""),
                 "relations": meta.get("RELATIONS", {}) or {},
+                "reverse": {},
                 "affects": meta.get("AFFECTS", {}) or {},
-                "referenced_by": [],
             }
-            self.nodes[eid] = node
+            affects = meta.get("AFFECTS", {}) or {}
+            files = affects.get("files", [])
+            if isinstance(files, list):
+                for f in files:
+                    if isinstance(f, str):
+                        self.files_index.setdefault(f, []).append(eid)
 
-        for eid, node in self.nodes.items():
+        for source_id, node in self.nodes.items():
             for rel_type, targets in node["relations"].items():
                 if not isinstance(targets, list):
                     continue
                 inverse = INVERSE_MAP.get(rel_type)
-                for target in targets:
-                    if target in self.nodes:
-                        self.nodes[target].setdefault("referenced_by", [])
-                        if eid not in self.nodes[target]["referenced_by"]:
-                            self.nodes[target]["referenced_by"].append(eid)
+                for target_id in targets:
+                    if target_id not in self.nodes:
+                        continue
+                    target = self.nodes[target_id]
+                    target.setdefault("reverse", {}).setdefault("referenced_by", [])
+                    if source_id not in target["reverse"]["referenced_by"]:
+                        target["reverse"]["referenced_by"].append(source_id)
                     if inverse:
-                        self.inverse_edges.setdefault(eid, {}).setdefault(inverse, [])
-                        if target not in self.inverse_edges[eid][inverse]:
-                            self.inverse_edges[eid][inverse].append(target)
+                        target["reverse"].setdefault(inverse, [])
+                        if source_id not in target["reverse"][inverse]:
+                            target["reverse"][inverse].append(source_id)
 
         return self
 
-    def compute_backlinks(self, entry_id: str) -> dict[str, Any]:
-        result: dict[str, Any] = {}
-        edges = self.inverse_edges.get(entry_id, {})
-        if edges:
-            for rel_type, targets in edges.items():
-                result[rel_type] = targets
-        if entry_id in self.nodes and self.nodes[entry_id].get("referenced_by"):
-            result["referenced_by"] = self.nodes[entry_id]["referenced_by"]
-        return result
-
     def to_json(self) -> dict[str, dict]:
-        return self.nodes
+        return {"nodes": self.nodes, "files_index": self.files_index}

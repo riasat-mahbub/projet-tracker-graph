@@ -3,19 +3,17 @@ from pathlib import Path
 from typing import Any
 
 from tracker.models.schema import TYPE_TO_FOLDER, FOLDER_TO_TYPES
-from tracker.parsers.frontmatter import scan_entries, write_entry
-from tracker.services.graph_builder import GraphBuilder
+from tracker.parsers.frontmatter import scan_entries
 
 
 class DashboardBuilder:
-    def __init__(self, tracker_dir: Path, entries: list[dict], graph: GraphBuilder):
+    def __init__(self, tracker_dir: Path, entries: list[dict], graph: "GraphBuilder"):
         self.tracker_dir = tracker_dir
         self.entries = entries
         self.graph = graph
 
     def rebuild_all(self) -> None:
         self._write_graph_json()
-        self._inject_computed()
         for folder in self.tracker_dir.iterdir():
             if not folder.is_dir() or folder.name.startswith("."):
                 continue
@@ -27,18 +25,6 @@ class DashboardBuilder:
             json.dumps(self.graph.to_json(), indent=2, ensure_ascii=False),
             encoding="utf-8",
         )
-
-    def _inject_computed(self) -> None:
-        for entry in self.entries:
-            meta = entry["metadata"]
-            eid = meta.get("ID")
-            if not eid:
-                continue
-            backlinks = self.graph.compute_backlinks(eid)
-            if backlinks:
-                write_entry(
-                    entry["path"], meta, backlinks, entry["body"],
-                )
 
     def _write_index(self, folder: Path) -> None:
         allowed = FOLDER_TO_TYPES.get(folder.name, set())

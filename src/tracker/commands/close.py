@@ -34,7 +34,7 @@ def close_entry(tracker_dir: Path, entry_id: str, resolution: str) -> dict[str, 
                     else:
                         body = body + f"\n\n## Resolution\n\n{resolution}\n"
                     entry["body"] = body
-                write_entry(p, entry["metadata"], entry.get("computed"), entry["body"])
+                write_entry(p, entry["metadata"], entry["body"])
 
                 from tracker.commands.rebuild import cmd_rebuild
                 cmd_rebuild(None)

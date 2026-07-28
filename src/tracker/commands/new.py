@@ -71,7 +71,7 @@ def create_entry(tracker_dir: Path, type_: str, name: str, **kw) -> dict[str, An
         body = f"# {name}\n\n## Background\n\n\n## Investigation\n\n\n## Decision\n\n\n## Implementation\n\n\n## Verification\n\n\n## Follow-up\n"
 
     from tracker.parsers.frontmatter import format_entry
-    path.write_text(format_entry(metadata, None, body), encoding="utf-8")
+    path.write_text(format_entry(metadata, body), encoding="utf-8")
 
     from tracker.commands.rebuild import cmd_rebuild
     cmd_rebuild(None)

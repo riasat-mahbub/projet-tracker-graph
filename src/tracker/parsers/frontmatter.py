@@ -2,9 +2,6 @@ import yaml
 from pathlib import Path
 from typing import Any
 
-SCHEMA_SOURCE = object()
-COMPUTED_SOURCE = object()
-
 
 def parse_entry(path: Path) -> dict[str, Any]:
     text = path.read_text(encoding="utf-8")
@@ -13,22 +10,17 @@ def parse_entry(path: Path) -> dict[str, Any]:
         raise ValueError(f"Missing frontmatter delimiters in {path}")
     raw_yaml, body = parts[1], parts[2]
     metadata = yaml.safe_load(raw_yaml) or {}
-    authored = {k: v for k, v in metadata.items() if k != "COMPUTED"}
-    computed = metadata.get("COMPUTED", {})
+    metadata.pop("COMPUTED", None)
     return {
-        "metadata": authored,
-        "computed": computed,
+        "metadata": metadata,
         "body": body.lstrip("\n") if body else "",
         "path": path,
     }
 
 
-def format_entry(metadata: dict, computed: dict | None, body: str) -> str:
-    output = dict(metadata)
-    if computed:
-        output["COMPUTED"] = computed
+def format_entry(metadata: dict, body: str) -> str:
     yaml_str = yaml.dump(
-        output,
+        metadata,
         default_flow_style=False,
         sort_keys=False,
         allow_unicode=True,
@@ -37,8 +29,8 @@ def format_entry(metadata: dict, computed: dict | None, body: str) -> str:
     return f"---\n{yaml_str}---\n\n{body}"
 
 
-def write_entry(path: Path, metadata: dict, computed: dict | None, body: str) -> None:
-    path.write_text(format_entry(metadata, computed, body), encoding="utf-8")
+def write_entry(path: Path, metadata: dict, body: str) -> None:
+    path.write_text(format_entry(metadata, body), encoding="utf-8")
 
 
 def scan_entries(tracker_dir: Path) -> list[dict[str, Any]]:

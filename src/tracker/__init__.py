@@ -43,6 +43,27 @@ class Tracker:
     def search(self, query: str) -> list[dict[str, Any]]:
         return Searcher(self.tracker_dir).search(query)
 
+    def affects(self, path: str) -> list[dict[str, Any]]:
+        graph_path = self.tracker_dir / "graph.json"
+        if not graph_path.exists():
+            return []
+        import json
+        data = json.loads(graph_path.read_text(encoding="utf-8"))
+        files_index = data.get("files_index", {})
+        nodes = data.get("nodes", {})
+        entry_ids = files_index.get(path, [])
+        result: list[dict[str, Any]] = []
+        for eid in entry_ids:
+            node = nodes.get(eid, {})
+            result.append({
+                "id": eid,
+                "name": node.get("name", ""),
+                "type": node.get("type", ""),
+                "status": node.get("status", ""),
+                "priority": node.get("priority", ""),
+            })
+        return result
+
     def stats(self) -> dict[str, Any]:
         entries = scan_entries(self.tracker_dir)
         counts: dict[str, Any] = {}
