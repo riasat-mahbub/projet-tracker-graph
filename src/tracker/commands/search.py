@@ -1,9 +1,9 @@
-from pathlib import Path
+from tracker._utils import find_tracker_root
 from tracker.services.searcher import Searcher
 
 
 def cmd_search(args) -> None:
-    root = _find_tracker_root(Path.cwd())
+    root = find_tracker_root()
     results = Searcher(root).search(args.query)
     if not results:
         print("No results found")
@@ -13,12 +13,3 @@ def cmd_search(args) -> None:
     for r in results:
         eid = r.get("id", "?") or "?"
         print(f"{eid:<14} {r.get('type', ''):<10} {r.get('status', ''):<14} {r.get('score', 0):<6} {r.get('snippet', '')[:70]}")
-
-
-def _find_tracker_root(start: Path) -> Path:
-    cur = start.resolve()
-    for candidate in [cur] + list(cur.parents):
-        maybe = candidate / "tracker"
-        if maybe.is_dir():
-            return maybe
-    raise SystemExit(f"No tracker/ found at or above {start}")

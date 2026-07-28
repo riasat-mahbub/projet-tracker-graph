@@ -1,9 +1,10 @@
 from pathlib import Path
+from tracker._utils import get_tracker_dir_name
 from tracker.models.schema import TYPE_TO_FOLDER, SCHEMA_CURRENT
 
 
 def cmd_init(args) -> None:
-    root = Path(args.path or "tracker")
+    root = Path(args.path or get_tracker_dir_name())
     root.mkdir(parents=True, exist_ok=True)
     for folder in set(TYPE_TO_FOLDER.values()):
         (root / folder).mkdir(exist_ok=True)

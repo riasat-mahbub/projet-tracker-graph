@@ -1,9 +1,9 @@
-from pathlib import Path
+from tracker._utils import find_tracker_root
 from tracker.services.validator import TrackerValidator
 
 
 def cmd_validate(args) -> None:
-    root = _find_tracker_root(Path.cwd())
+    root = find_tracker_root()
     report = TrackerValidator(root).validate()
     if report["errors"]:
         for e in report["errors"]:
@@ -15,12 +15,3 @@ def cmd_validate(args) -> None:
           f"{len(report['errors'])} errors, {len(report['warnings'])} warnings")
     if not report["valid"]:
         raise SystemExit(1)
-
-
-def _find_tracker_root(start: Path) -> Path:
-    cur = start.resolve()
-    for candidate in [cur] + list(cur.parents):
-        maybe = candidate / "tracker"
-        if maybe.is_dir():
-            return maybe
-    raise SystemExit(f"No tracker/ found at or above {start}")

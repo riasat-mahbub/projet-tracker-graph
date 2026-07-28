@@ -1,6 +1,7 @@
 from pathlib import Path
 from typing import Any
 
+from tracker._utils import get_tracker_dir_name
 from tracker.services.validator import TrackerValidator
 from tracker.services.graph_builder import GraphBuilder
 from tracker.services.dashboard_builder import DashboardBuilder
@@ -17,11 +18,12 @@ class Tracker:
 
     def _find_tracker_dir(self) -> Path:
         cur = self.root
+        dir_name = get_tracker_dir_name()
         for candidate in [cur] + list(cur.parents):
-            maybe = candidate / "tracker"
+            maybe = candidate / dir_name
             if maybe.is_dir():
                 return maybe
-        return self.root / "tracker"
+        return self.root / dir_name
 
     def validate(self) -> dict[str, Any]:
         return TrackerValidator(self.tracker_dir).validate()

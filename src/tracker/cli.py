@@ -1,4 +1,5 @@
 import argparse
+import os
 import sys
 
 from tracker.models.schema import VALID_TYPES, VALID_STATUSES, VALID_PRIORITIES, VALID_SEVERITIES, VALID_EFFORTS
@@ -6,6 +7,8 @@ from tracker.models.schema import VALID_TYPES, VALID_STATUSES, VALID_PRIORITIES,
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="tracker", description="Project knowledge graph tool")
+    parser.add_argument("--tracker-dir", default=None,
+                        help="Data directory name (default: tracker; env: TRACKER_DIR)")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_init = sub.add_parser("init", help="Scaffold a new tracker/ directory")
@@ -50,6 +53,8 @@ def main(argv: list[str] | None = None) -> None:
     p_stats.set_defaults(func=lambda a: _import_and_run("stats", a))
 
     args = parser.parse_args(argv)
+    if args.tracker_dir:
+        os.environ["TRACKER_DIR"] = args.tracker_dir
     args.func(args)
 
 

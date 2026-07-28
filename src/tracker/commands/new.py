@@ -3,12 +3,13 @@ from typing import Any
 
 import yaml
 
+from tracker._utils import find_tracker_root
 from tracker.models.schema import TYPE_PREFIXES, TYPE_TO_FOLDER, SCHEMA_CURRENT
 from tracker.parsers.frontmatter import parse_entry, scan_entries
 
 
 def cmd_new(args) -> None:
-    root = _find_tracker_root(Path.cwd())
+    root = find_tracker_root()
     type_ = args.type
     name = args.name
     entry = create_entry(
@@ -95,10 +96,4 @@ def _slugify(name: str) -> str:
     return slug.strip("-")
 
 
-def _find_tracker_root(start: Path) -> Path:
-    cur = start.resolve()
-    for candidate in [cur] + list(cur.parents):
-        maybe = candidate / "tracker"
-        if maybe.is_dir():
-            return maybe
-    return start / "tracker"
+

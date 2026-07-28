@@ -1,11 +1,12 @@
 from pathlib import Path
 from typing import Any
 
+from tracker._utils import find_tracker_root
 from tracker.parsers.frontmatter import parse_entry, write_entry
 
 
 def cmd_close(args) -> None:
-    root = _find_tracker_root(Path.cwd())
+    root = find_tracker_root()
     result = close_entry(root, args.id, args.resolution or "")
     print(f"Closed {result['id']}")
 
@@ -40,10 +41,4 @@ def close_entry(tracker_dir: Path, entry_id: str, resolution: str) -> dict[str, 
     raise ValueError(f"Entry '{entry_id}' not found")
 
 
-def _find_tracker_root(start: Path) -> Path:
-    cur = start.resolve()
-    for candidate in [cur] + list(cur.parents):
-        maybe = candidate / "tracker"
-        if maybe.is_dir():
-            return maybe
-    return start / "tracker"
+

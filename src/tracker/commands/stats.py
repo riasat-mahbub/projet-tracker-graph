@@ -1,9 +1,9 @@
-from pathlib import Path
 from tracker import Tracker
+from tracker._utils import find_tracker_root
 
 
 def cmd_stats(args) -> None:
-    root = _find_tracker_root(Path.cwd())
+    root = find_tracker_root()
     stats = Tracker(root).stats()
     print(f"Total entries: {stats['total']}\n")
     print("By type:")
@@ -14,10 +14,4 @@ def cmd_stats(args) -> None:
         print(f"  {s:<14} {count}")
 
 
-def _find_tracker_root(start: Path) -> Path:
-    cur = start.resolve()
-    for candidate in [cur] + list(cur.parents):
-        maybe = candidate / "tracker"
-        if maybe.is_dir():
-            return maybe
-    raise SystemExit(f"No tracker/ found at or above {start}")
+
