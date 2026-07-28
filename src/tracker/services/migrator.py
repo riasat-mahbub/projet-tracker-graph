@@ -86,16 +86,21 @@ class TrackerMigrator:
                     new_links.setdefault(subsection, [])
                     new_links[subsection].append(value)
                 elif section == "RELATIONS":
-                    related_type = meta.get("TYPE", "bug")
-                    if subsection == "related" and key == "related-feature":
-                        related_prefix = "FEAT"
-                    elif subsection == "related" and key == "related-issue":
-                        related_prefix = "TASK"
-                    elif subsection == "related" and key == "related-adr":
-                        related_prefix = "ADR"
+                    known_prefixes = set(TYPE_PREFIXES.values())
+                    existing_prefix = value.split("-")[0] if "-" in value else ""
+                    if existing_prefix in known_prefixes:
+                        ref = value
                     else:
-                        related_prefix = TYPE_PREFIXES.get(related_type, "BUG")
-                    ref = f"{related_prefix}-{value.zfill(3)}"
+                        related_type = meta.get("TYPE", "bug")
+                        if subsection == "related" and key == "related-feature":
+                            related_prefix = "FEAT"
+                        elif subsection == "related" and key == "related-issue":
+                            related_prefix = "TASK"
+                        elif subsection == "related" and key == "related-adr":
+                            related_prefix = "ADR"
+                        else:
+                            related_prefix = TYPE_PREFIXES.get(related_type, "BUG")
+                        ref = f"{related_prefix}-{value.zfill(3)}"
                     new_relations.setdefault(subsection, [])
                     new_relations[subsection].append(ref)
             if new_links:
@@ -104,7 +109,7 @@ class TrackerMigrator:
                 existing = meta.get("RELATIONS", {}) or {}
                 for k, v in new_relations.items():
                     existing.setdefault(k, [])
-                    existing[k].extend(v for v_ in v if v_ not in existing[k])
+                    existing[k].extend(v_ for v_ in v if v_ not in existing[k])
                 meta["RELATIONS"] = existing
         elif isinstance(v1_links, dict):
             pass

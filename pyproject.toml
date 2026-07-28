@@ -5,6 +5,9 @@ description = "File-based project knowledge graph for coding agents"
 requires-python = ">=3.10"
 dependencies = ["pyyaml"]
 
+[project.optional-dependencies]
+dev = ["pytest"]
+
 [project.scripts]
 tracker = "tracker.cli:main"
 
