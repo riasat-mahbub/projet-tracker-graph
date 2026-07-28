@@ -15,6 +15,8 @@ VALID_RELATION_TYPES = {
     "depends_on", "blocks", "fixes", "implements",
     "duplicate_of", "related", "supersedes", "superseded_by",
     "epic", "contains", "parent",
+    "depended_by", "blocked_by", "fixed_by", "implemented_by",
+    "has_duplicate", "part_of", "children",
 }
 
 INVERSE_MAP = {
