@@ -1,0 +1,26 @@
+{
+  "nodes": {
+    "ADR-001": {
+      "name": "",
+      "type": "adr",
+      "status": "DONE",
+      "priority": null,
+      "relations": {},
+      "reverse": {},
+      "affects": {
+        "files": [
+          "tracker/services/dashboard_builder.py",
+          "tracker/commands/new.py"
+        ]
+      }
+    }
+  },
+  "files_index": {
+    "tracker/services/dashboard_builder.py": [
+      "ADR-001"
+    ],
+    "tracker/commands/new.py": [
+      "ADR-001"
+    ]
+  }
+}
