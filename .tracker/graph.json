@@ -1,26 +1,625 @@
 {
   "nodes": {
+    "EPIC-001": {
+      "name": "",
+      "type": "epic",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "contains": [
+          "ADR-001",
+          "ADR-002",
+          "ADR-003",
+          "ADR-004",
+          "FEAT-001",
+          "FEAT-002",
+          "FEAT-003",
+          "FEAT-004",
+          "FEAT-005",
+          "FEAT-006",
+          "FEAT-007",
+          "BUG-001",
+          "BUG-002",
+          "BUG-003"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "ADR-002",
+          "ADR-003",
+          "ADR-004",
+          "FEAT-001",
+          "FEAT-002",
+          "FEAT-003",
+          "FEAT-004",
+          "FEAT-005",
+          "FEAT-006",
+          "FEAT-007",
+          "BUG-001",
+          "BUG-002",
+          "BUG-003"
+        ],
+        "contains": [
+          "ADR-002",
+          "ADR-003",
+          "ADR-004",
+          "FEAT-001",
+          "FEAT-002",
+          "FEAT-003",
+          "FEAT-004",
+          "FEAT-005",
+          "FEAT-006",
+          "FEAT-007",
+          "BUG-001",
+          "BUG-002",
+          "BUG-003"
+        ]
+      },
+      "affects": {}
+    },
     "ADR-001": {
       "name": "",
       "type": "adr",
       "status": "DONE",
       "priority": null,
       "relations": {},
-      "reverse": {},
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001",
+          "ADR-002"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ],
+        "related": [
+          "ADR-002"
+        ]
+      },
+      "affects": {}
+    },
+    "ADR-002": {
+      "name": "",
+      "type": "adr",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "epic": [
+          "EPIC-001"
+        ],
+        "related": [
+          "ADR-001"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001",
+          "FEAT-005"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ],
+        "implemented_by": [
+          "FEAT-005"
+        ]
+      },
+      "affects": {}
+    },
+    "ADR-003": {
+      "name": "",
+      "type": "adr",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "epic": [
+          "EPIC-001"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001",
+          "FEAT-003"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ],
+        "implemented_by": [
+          "FEAT-003"
+        ]
+      },
+      "affects": {}
+    },
+    "ADR-004": {
+      "name": "",
+      "type": "adr",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "epic": [
+          "EPIC-001"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001",
+          "FEAT-004",
+          "FEAT-007"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ],
+        "implemented_by": [
+          "FEAT-004",
+          "FEAT-007"
+        ]
+      },
+      "affects": {}
+    },
+    "FEAT-001": {
+      "name": "",
+      "type": "feature",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "epic": [
+          "EPIC-001"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ]
+      },
       "affects": {
         "files": [
+          "tracker/_utils.py",
+          "tracker/cli.py",
+          "tracker/__init__.py"
+        ]
+      }
+    },
+    "FEAT-002": {
+      "name": "",
+      "type": "feature",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "epic": [
+          "EPIC-001"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ]
+      },
+      "affects": {
+        "files": [
+          "tracker/models/schema.py",
+          "tracker/commands/new.py",
+          "tracker/commands/close.py",
+          "assets/_template.md"
+        ]
+      }
+    },
+    "FEAT-003": {
+      "name": "",
+      "type": "feature",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "epic": [
+          "EPIC-001"
+        ],
+        "implements": [
+          "ADR-003"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001",
+          "BUG-001"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ]
+      },
+      "affects": {
+        "files": [
+          "tracker/services/searcher.py"
+        ]
+      }
+    },
+    "FEAT-004": {
+      "name": "",
+      "type": "feature",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "epic": [
+          "EPIC-001"
+        ],
+        "implements": [
+          "ADR-004"
+        ],
+        "depends_on": [
+          "FEAT-007"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ]
+      },
+      "affects": {
+        "files": [
+          "tracker/commands/affects.py",
+          "tracker/__init__.py",
+          "tracker/cli.py"
+        ]
+      }
+    },
+    "FEAT-005": {
+      "name": "",
+      "type": "feature",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "epic": [
+          "EPIC-001"
+        ],
+        "implements": [
+          "ADR-002"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ]
+      },
+      "affects": {
+        "files": [
+          "tracker/services/graph_builder.py",
           "tracker/services/dashboard_builder.py",
-          "tracker/commands/new.py"
+          "tracker/parsers/frontmatter.py",
+          "tracker/services/migrator.py",
+          "tracker/services/doctor.py"
+        ]
+      }
+    },
+    "FEAT-006": {
+      "name": "",
+      "type": "feature",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "epic": [
+          "EPIC-001"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001",
+          "BUG-002",
+          "BUG-003"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ]
+      },
+      "affects": {
+        "files": [
+          "tests/test_frontmatter.py",
+          "tests/test_migrator.py",
+          "tests/test_search.py",
+          "pyproject.toml",
+          "tracker/services/migrator.py"
+        ]
+      }
+    },
+    "FEAT-007": {
+      "name": "",
+      "type": "feature",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "epic": [
+          "EPIC-001"
+        ],
+        "implements": [
+          "ADR-004"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001",
+          "FEAT-004"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ],
+        "depended_by": [
+          "FEAT-004"
+        ]
+      },
+      "affects": {
+        "files": [
+          "tracker/services/commit_resolver.py",
+          "tracker/services/graph_builder.py",
+          "tracker/services/validator.py",
+          "tracker/commands/affects.py",
+          "tracker/__init__.py"
+        ]
+      }
+    },
+    "BUG-001": {
+      "name": "",
+      "type": "bug",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "epic": [
+          "EPIC-001"
+        ],
+        "fixed_by": [
+          "FEAT-003"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ]
+      },
+      "affects": {
+        "files": [
+          "tracker/services/searcher.py"
+        ]
+      }
+    },
+    "BUG-002": {
+      "name": "",
+      "type": "bug",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "epic": [
+          "EPIC-001"
+        ],
+        "fixed_by": [
+          "FEAT-006"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ]
+      },
+      "affects": {
+        "files": [
+          "tracker/services/migrator.py"
+        ]
+      }
+    },
+    "BUG-003": {
+      "name": "",
+      "type": "bug",
+      "status": "DONE",
+      "priority": null,
+      "relations": {
+        "epic": [
+          "EPIC-001"
+        ],
+        "fixed_by": [
+          "FEAT-006"
+        ]
+      },
+      "reverse": {
+        "referenced_by": [
+          "EPIC-001"
+        ],
+        "part_of": [
+          "EPIC-001"
+        ]
+      },
+      "affects": {
+        "files": [
+          "tracker/services/migrator.py"
         ]
       }
     }
   },
   "files_index": {
-    "tracker/services/dashboard_builder.py": [
-      "ADR-001"
+    "tracker/_utils.py": [
+      "FEAT-001"
+    ],
+    "tracker/cli.py": [
+      "FEAT-001",
+      "FEAT-004"
+    ],
+    "tracker/__init__.py": [
+      "FEAT-001",
+      "FEAT-004",
+      "FEAT-007"
+    ],
+    "tracker/models/schema.py": [
+      "FEAT-002"
     ],
     "tracker/commands/new.py": [
-      "ADR-001"
+      "FEAT-002"
+    ],
+    "tracker/commands/close.py": [
+      "FEAT-002"
+    ],
+    "assets/_template.md": [
+      "FEAT-002"
+    ],
+    "tracker/services/searcher.py": [
+      "FEAT-003",
+      "BUG-001"
+    ],
+    "tracker/commands/affects.py": [
+      "FEAT-004",
+      "FEAT-007"
+    ],
+    "tracker/services/graph_builder.py": [
+      "FEAT-005",
+      "FEAT-007"
+    ],
+    "tracker/services/dashboard_builder.py": [
+      "FEAT-005"
+    ],
+    "tracker/parsers/frontmatter.py": [
+      "FEAT-005"
+    ],
+    "tracker/services/migrator.py": [
+      "FEAT-005",
+      "FEAT-006",
+      "BUG-002",
+      "BUG-003"
+    ],
+    "tracker/services/doctor.py": [
+      "FEAT-005"
+    ],
+    "tests/test_frontmatter.py": [
+      "FEAT-006"
+    ],
+    "tests/test_migrator.py": [
+      "FEAT-006"
+    ],
+    "tests/test_search.py": [
+      "FEAT-006"
+    ],
+    "pyproject.toml": [
+      "FEAT-006"
+    ],
+    "tracker/services/commit_resolver.py": [
+      "FEAT-007"
+    ],
+    "tracker/services/validator.py": [
+      "FEAT-007"
+    ]
+  },
+  "entry_commits": {
+    "EPIC-001": [
+      "6fc67c7",
+      "06384ef",
+      "3e6672f",
+      "3b397a5",
+      "5f374ee",
+      "ab0a8f1"
+    ],
+    "ADR-001": [],
+    "ADR-002": [
+      "3b397a5"
+    ],
+    "ADR-003": [
+      "3e6672f"
+    ],
+    "ADR-004": [
+      "ab0a8f1"
+    ],
+    "FEAT-001": [
+      "6fc67c7"
+    ],
+    "FEAT-002": [
+      "06384ef"
+    ],
+    "FEAT-003": [
+      "3e6672f"
+    ],
+    "FEAT-004": [
+      "3b397a5",
+      "ab0a8f1"
+    ],
+    "FEAT-005": [
+      "3b397a5"
+    ],
+    "FEAT-006": [
+      "5f374ee"
+    ],
+    "FEAT-007": [
+      "ab0a8f1"
+    ],
+    "BUG-001": [
+      "3e6672f"
+    ],
+    "BUG-002": [
+      "5f374ee"
+    ],
+    "BUG-003": [
+      "5f374ee"
+    ]
+  },
+  "commit_files": {
+    "6fc67c7": [
+      "tracker/__init__.py",
+      "tracker/_utils.py",
+      "tracker/cli.py",
+      "tracker/commands/close.py",
+      "tracker/commands/doctor.py",
+      "tracker/commands/init.py",
+      "tracker/commands/migrate.py",
+      "tracker/commands/new.py",
+      "tracker/commands/rebuild.py",
+      "tracker/commands/search.py",
+      "tracker/commands/stats.py",
+      "tracker/commands/validate.py"
+    ],
+    "06384ef": [
+      "assets/_template.md",
+      "tracker/commands/close.py",
+      "tracker/commands/new.py",
+      "tracker/models/schema.py"
+    ],
+    "3e6672f": [
+      "tracker/services/searcher.py"
+    ],
+    "3b397a5": [
+      "tracker/__init__.py",
+      "tracker/cli.py",
+      "tracker/commands/affects.py",
+      "tracker/commands/close.py",
+      "tracker/commands/new.py",
+      "tracker/parsers/frontmatter.py",
+      "tracker/services/dashboard_builder.py",
+      "tracker/services/doctor.py",
+      "tracker/services/graph_builder.py",
+      "tracker/services/migrator.py"
+    ],
+    "5f374ee": [
+      "pyproject.toml",
+      "tests/test_frontmatter.py",
+      "tests/test_migrator.py",
+      "tests/test_search.py",
+      "tracker/services/migrator.py"
+    ],
+    "ab0a8f1": [
+      "pyproject.toml",
+      "tracker/__init__.py",
+      "tracker/commands/affects.py",
+      "tracker/commands/rebuild.py",
+      "tracker/services/commit_resolver.py",
+      "tracker/services/doctor.py",
+      "tracker/services/graph_builder.py",
+      "tracker/services/migrator.py",
+      "tracker/services/validator.py"
     ]
   }
 }

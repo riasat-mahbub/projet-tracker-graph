@@ -11,17 +11,8 @@ OWNER: null
 CONFIDENCE: Medium
 TAGS: null
 RELATIONS: null
-AFFECTS:
-  files:
-    - tracker/services/dashboard_builder.py
-    - tracker/commands/new.py
-LINKS:
-  commits:
-    - 6fc67c7
-    - 06384ef
-    - 3e6672f
-    - 3b397a5
-    - 5f374ee
+AFFECTS: null
+LINKS: null
 CREATED_BY: null
 UPDATED_BY: null
 CREATED_AT: '2026-07-28T01:57:40.267722+00:00'
