@@ -523,7 +523,9 @@
       "3e6672f",
       "3b397a5",
       "5f374ee",
-      "ab0a8f1"
+      "ab0a8f1",
+      "b225d3f",
+      "e4b2e6e"
     ],
     "ADR-001": [],
     "ADR-002": [
@@ -620,6 +622,32 @@
       "tracker/services/graph_builder.py",
       "tracker/services/migrator.py",
       "tracker/services/validator.py"
+    ],
+    "b225d3f": [
+      "tracker/models/schema.py"
+    ],
+    "e4b2e6e": [
+      ".tracker/README.md",
+      ".tracker/bugs/BUG-001-literal-substring-search-silently-missed.md",
+      ".tracker/bugs/BUG-002-migrator-nested-relations-lists-from-gen.md",
+      ".tracker/bugs/BUG-003-migrator-double-prefixes-already-prefixe.md",
+      ".tracker/bugs/index.md",
+      ".tracker/decisions/ADR-001-single-writer-assumption.md",
+      ".tracker/decisions/ADR-002-dual-edge-directed-graph-over-computed-i.md",
+      ".tracker/decisions/ADR-003-bm25f-search-over-literal-substring.md",
+      ".tracker/decisions/ADR-004-commit_files-over-affects.files-as-prima.md",
+      ".tracker/decisions/index.md",
+      ".tracker/epics/EPIC-001-tool-v2-overhaul.md",
+      ".tracker/epics/index.md",
+      ".tracker/features/FEAT-001-configurable-data-directory.md",
+      ".tracker/features/FEAT-002-timestamps.md",
+      ".tracker/features/FEAT-003-bm25f-search.md",
+      ".tracker/features/FEAT-004-tracker-affects-cli-and-api.md",
+      ".tracker/features/FEAT-005-dual-edge-graph-plus-zero-file-rebuild.md",
+      ".tracker/features/FEAT-006-test-suite.md",
+      ".tracker/features/FEAT-007-commit_files-cache-during-rebuild.md",
+      ".tracker/features/index.md",
+      ".tracker/graph.json"
     ]
   }
 }
