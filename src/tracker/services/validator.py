@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +36,7 @@ class TrackerValidator:
 
         self._check_duplicate_ids()
         self._check_broken_refs()
+        self._check_commit_consistency()
 
         return {
             "valid": len(self.errors) == 0,
@@ -119,3 +121,36 @@ class TrackerValidator:
                 for target in targets:
                     if target not in self.all_ids:
                         self.warnings.append({"path": str(rel), "field": f"RELATIONS.{rel_type}", "issue": f"references '{target}' which does not exist"})
+
+    def _check_commit_consistency(self) -> None:
+        graph_path = self.tracker_dir / "graph.json"
+        if not graph_path.exists():
+            return
+        data = json.loads(graph_path.read_text(encoding="utf-8"))
+        commit_files = data.get("commit_files", {})
+        if not commit_files:
+            return
+        for entry in self.entries:
+            meta = entry["metadata"]
+            eid = str(meta.get("ID", ""))
+            path = entry["path"]
+            rel = path.relative_to(self.tracker_dir) if self.tracker_dir in path.parents else path
+            links = meta.get("LINKS", {}) or {}
+            commits = links.get("commits", [])
+            if not isinstance(commits, list) or not commits:
+                continue
+            affects = meta.get("AFFECTS", {}) or {}
+            affect_files = affects.get("files", [])
+            if not isinstance(affect_files, list):
+                continue
+            all_commit_files: set[str] = set()
+            for ch in commits:
+                if isinstance(ch, str):
+                    all_commit_files.update(commit_files.get(ch, []))
+            for f in affect_files:
+                if isinstance(f, str) and f not in all_commit_files:
+                    self.warnings.append({
+                        "path": str(rel),
+                        "field": "AFFECTS.files",
+                        "issue": f"'{f}' not in linked commits' diffs — AFFECTS may be stale",
+                    })

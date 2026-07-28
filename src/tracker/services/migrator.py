@@ -147,6 +147,6 @@ class TrackerMigrator:
                     entries.append(parse_entry(p))
                 except (ValueError, yaml.YAMLError):
                     pass
-        graph = GraphBuilder(entries).build()
+        graph = GraphBuilder(entries, tracker_dir=self.tracker_dir).build()
         from tracker.services.dashboard_builder import DashboardBuilder
         DashboardBuilder(self.tracker_dir, entries, graph).rebuild_all()

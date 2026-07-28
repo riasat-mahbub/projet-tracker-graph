@@ -20,7 +20,7 @@ class Doctor:
         self.fixes.extend(f"validation: {e['issue']}" for e in report.get("errors", []))
 
         entries = scan_entries(self.tracker_dir)
-        graph = GraphBuilder(entries).build()
+        graph = GraphBuilder(entries, tracker_dir=self.tracker_dir).build()
         graph.build()
         DashboardBuilder(self.tracker_dir, entries, graph).rebuild_all()
         self.fixes.append("rebuild: regenerated indexes and graph.json")

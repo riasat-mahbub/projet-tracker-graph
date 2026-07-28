@@ -2,13 +2,17 @@ from pathlib import Path
 from typing import Any
 
 from tracker.models.schema import INVERSE_MAP
+from tracker.services.commit_resolver import build_entry_commits, build_commit_files
 
 
 class GraphBuilder:
-    def __init__(self, entries: list[dict[str, Any]]):
+    def __init__(self, entries: list[dict[str, Any]], tracker_dir: Path | None = None):
         self.entries = entries
+        self.tracker_dir = tracker_dir
         self.nodes: dict[str, dict] = {}
         self.files_index: dict[str, list[str]] = {}
+        self.entry_commits: dict[str, list[str]] = {}
+        self.commit_files: dict[str, list[str]] = {}
 
     def build(self) -> "GraphBuilder":
         for entry in self.entries:
@@ -32,6 +36,12 @@ class GraphBuilder:
                     if isinstance(f, str):
                         self.files_index.setdefault(f, []).append(eid)
 
+        self.entry_commits = build_entry_commits(self.entries)
+
+        if self.tracker_dir:
+            repo_path = self.tracker_dir.parent
+            self.commit_files = build_commit_files(repo_path, self.entries)
+
         for source_id, node in self.nodes.items():
             for rel_type, targets in node["relations"].items():
                 if not isinstance(targets, list):
@@ -52,4 +62,9 @@ class GraphBuilder:
         return self
 
     def to_json(self) -> dict[str, dict]:
-        return {"nodes": self.nodes, "files_index": self.files_index}
+        return {
+            "nodes": self.nodes,
+            "files_index": self.files_index,
+            "entry_commits": self.entry_commits,
+            "commit_files": self.commit_files,
+        }

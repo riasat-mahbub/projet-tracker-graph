@@ -7,6 +7,6 @@ from tracker.services.dashboard_builder import DashboardBuilder
 def cmd_rebuild(args) -> None:
     root = find_tracker_root()
     entries = scan_entries(root)
-    graph = GraphBuilder(entries).build()
+    graph = GraphBuilder(entries, tracker_dir=root).build()
     DashboardBuilder(root, entries, graph).rebuild_all()
     print(f"Rebuilt indexes and graph.json ({len(graph.nodes)} nodes) for {len(entries)} entries")

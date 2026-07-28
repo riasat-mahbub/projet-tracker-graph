@@ -1,6 +1,6 @@
 [project]
 name = "project-tracker-graph"
-version = "1.0.0"
+version = "2.0.0"
 description = "File-based project knowledge graph for coding agents"
 requires-python = ">=3.10"
 dependencies = ["pyyaml"]

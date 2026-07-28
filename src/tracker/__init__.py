@@ -30,7 +30,7 @@ class Tracker:
 
     def rebuild(self) -> dict[str, Any]:
         entries = scan_entries(self.tracker_dir)
-        graph = GraphBuilder(entries).build()
+        graph = GraphBuilder(entries, tracker_dir=self.tracker_dir).build()
         DashboardBuilder(self.tracker_dir, entries, graph).rebuild_all()
         return {"entries": len(entries), "graph_nodes": len(graph.nodes)}
 
@@ -49,11 +49,19 @@ class Tracker:
             return []
         import json
         data = json.loads(graph_path.read_text(encoding="utf-8"))
-        files_index = data.get("files_index", {})
         nodes = data.get("nodes", {})
-        entry_ids = files_index.get(path, [])
+        entry_ids: set[str] = set()
+        commit_files = data.get("commit_files", {})
+        entry_commits = data.get("entry_commits", {})
+        matching_commits = {ch for ch, files in commit_files.items() if path in files}
+        for eid, commits in entry_commits.items():
+            if matching_commits.intersection(commits):
+                entry_ids.add(eid)
+        files_index = data.get("files_index", {})
+        for eid in files_index.get(path, []):
+            entry_ids.add(eid)
         result: list[dict[str, Any]] = []
-        for eid in entry_ids:
+        for eid in sorted(entry_ids):
             node = nodes.get(eid, {})
             result.append({
                 "id": eid,
