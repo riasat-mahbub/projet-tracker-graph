@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +26,7 @@ def close_entry(tracker_dir: Path, entry_id: str, resolution: str) -> dict[str, 
             if entry["metadata"].get("ID") == entry_id:
                 entry["metadata"]["STATUS"] = "DONE"
                 entry["metadata"]["UPDATED_BY"] = "tracker close"
+                entry["metadata"]["UPDATED_AT"] = datetime.now(timezone.utc).isoformat()
                 if resolution:
                     body = entry["body"].rstrip()
                     if "## Verification" in body:

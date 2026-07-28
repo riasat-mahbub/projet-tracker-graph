@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +36,7 @@ def create_entry(tracker_dir: Path, type_: str, name: str, **kw) -> dict[str, An
     filename = f"{entry_id}-{slug}.md"
     path = folder / filename
 
+    now = datetime.now(timezone.utc).isoformat()
     summary = kw.get("summary") or name
     status = kw.get("status", "PROPOSED")
     tags = kw.get("tags", "")
@@ -58,6 +60,8 @@ def create_entry(tracker_dir: Path, type_: str, name: str, **kw) -> dict[str, An
         "LINKS": None,
         "CREATED_BY": None,
         "UPDATED_BY": None,
+        "CREATED_AT": now,
+        "UPDATED_AT": now,
     }
 
     description = kw.get("description")
